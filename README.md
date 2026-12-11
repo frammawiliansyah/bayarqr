@@ -2,7 +2,9 @@
 
 A point of sale for Seeker. The seller types a price in Rupiah, the buyer scans a QR code and pays in SOL or USDC.
 
-![Sign in, QR code, paid, overcharge warning and wallet screens](docs/screens.png)
+| Show a QR code                                                                  | Paid                                                              | Overcharge warning                                                                                             | Connect                                                                |
+| ------------------------------------------------------------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| <img src="docs/1-cashier-qr.png" width="200" alt="QR code for a Rp25.000 sale"> | <img src="docs/2-paid.png" width="200" alt="Sale marked as paid"> | <img src="docs/3-overcharge-warning.png" width="200" alt="Warning that the code asks for ten times the price"> | <img src="docs/4-connect.png" width="200" alt="Connect wallet screen"> |
 
 I built this for the Long Tail hackathon (Seeker Mobile Apps track). In Indonesia almost everyone already pays by scanning a QR code with QRIS, so I wanted the same habit to work with a Solana wallet, with prices people actually understand.
 
@@ -23,18 +25,21 @@ The buyer and the seller need to be two different wallets.
 4. The buyer signs with their wallet through Mobile Wallet Adapter.
 5. The seller's screen turns to PAID once the transaction is confirmed on chain and the full amount has arrived.
 
-## CoinGecko data
+## How CoinGecko API is used
 
-- `/simple/price` with `vs_currencies=idr` for SOL and USDC
-- Used to quote the sale and again on the buyer's side to check the quote
+- `/simple/price` with `ids=solana,usd-coin`, `vs_currencies=idr` and `include_last_updated_at=true`
+- The seller's screen uses it to turn the Rupiah price into an exact SOL or USDC amount
+- The buyer's screen uses it again to check that the code really asks for the Rupiah price it shows, and warns when the gap is more than 3%
+- Every screen that shows a price credits CoinGecko
 
-The API key stays on a small proxy (`server/server.mjs`). It is never bundled in the APK.
+The API key stays on a small proxy (`server/server.mjs`) that caches the answer for 30 seconds. The key is never bundled in the APK.
 
-## Solana
+## How Solana Mobile is used
 
-- Mobile Wallet Adapter for connect and signing
-- Solana Pay transfer request URLs, with a unique reference key per sale
+- Mobile Wallet Adapter for connect, Sign In With Solana, and signing and sending the payment
+- Solana Pay transfer request URLs, with a unique reference key per sale so the seller can find that exact payment
 - SOL and SPL token (USDC) transfers on devnet
+- The phone camera scans the code, so paying takes one scan and one approval
 
 ## Run it
 
@@ -44,6 +49,8 @@ You need Node 24, JDK 17, the Android SDK and a wallet app that supports Mobile 
 npm install
 npm run android
 ```
+
+Copy `.env.example` to `.env` if you want to change the settings.
 
 The app uses my price proxy at `https://bayarqr-api.framma.id` by default. To run your own:
 
@@ -60,6 +67,6 @@ npm test
 
 They cover the amount conversion, the payment URL parser, the transaction layout and the check that decides whether a sale was really paid.
 
-## What is new
+## What was built during the hackathon
 
-Everything under `lib/`, `server/`, `test/` and `components/pay/` was written during the hackathon. The project started from the official `expo-web3js-paper` template from Solana Mobile.
+Everything under `lib/`, `server/`, `test/` and `components/pay/` was written from 1 December onwards. The project started from the official `expo-web3js-paper` template from Solana Mobile.

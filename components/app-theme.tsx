@@ -17,12 +17,15 @@ const { LightTheme, DarkTheme } = adaptNavigationTheme({
 const NavigationThemeLight = { ...LightTheme, fonts: navigationLight.fonts }
 const NavigationThemeDark = { ...DarkTheme, fonts: navigationDark.fonts }
 
-const AppThemeLight = merge(MD3LightTheme, LightTheme)
+const AppThemeLight = merge(merge(MD3LightTheme, LightTheme), {
+  colors: { primary: '#5B3FD6', background: '#F6F5FB', surface: '#FFFFFF' },
+})
 const AppThemeDark = merge(MD3DarkTheme, DarkTheme)
 
 export function useAppTheme() {
   const colorScheme = useColorScheme()
-  const isDark = colorScheme === 'dark'
+  // the app has one look, designed for a bright shop counter
+  const isDark = false
   const theme = isDark ? AppThemeDark : AppThemeLight
   return {
     colorScheme,

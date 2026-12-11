@@ -45,7 +45,7 @@ export default function RootLayout() {
       <AppProviders>
         <AppSplashController />
         <RootNavigator />
-        <StatusBar style="auto" />
+        <StatusBar style="light" />
       </AppProviders>
     </View>
   )

@@ -109,7 +109,7 @@ export function WalletUiDropdown() {
         onDismiss={() => setIsOpen(false)}
         anchor={
           <BaseButton
-            label={account ? ellipsify(account.address.toString()) : 'Connect'}
+            label={account ? ellipsify(account.publicKey.toString()) : 'Connect'}
             icon="wallet"
             onPress={() => setIsOpen(true)}
           />
@@ -120,7 +120,7 @@ export function WalletUiDropdown() {
       >
         <Menu.Item
           onPress={() => {
-            Clipboard.setString(account.address.toString())
+            Clipboard.setString(account.publicKey.toString())
             setIsOpen(false)
           }}
           title="Copy Address"
@@ -128,7 +128,7 @@ export function WalletUiDropdown() {
         {/* Menu.Item takes a sync handler, so async work is caught rather than left to float. */}
         <Menu.Item
           onPress={() => {
-            Linking.openURL(getExplorerUrl(`account/${account.address.toString()}`))
+            Linking.openURL(getExplorerUrl(`account/${account.publicKey.toString()}`))
               .catch((error: unknown) => showError('Could not open explorer', error))
               .finally(() => setIsOpen(false))
           }}

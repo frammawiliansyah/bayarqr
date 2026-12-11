@@ -1,23 +1,37 @@
-import { AppView } from '@/components/app-view'
-import { AppText } from '@/components/app-text'
-import { PublicKey } from '@solana/web3.js'
-import { AppQrCode } from '@/components/app-qr-code'
-import { Button } from 'react-native-paper'
 import Clipboard from '@react-native-clipboard/clipboard'
-import { useAppTheme } from '@/components/app-theme'
+import { PublicKey } from '@solana/web3.js'
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+import { Text } from 'react-native-paper'
+import QRCode from 'react-qr-code'
+import { Button, Card, colors } from '@/components/ui/kit'
 
 export function AccountFeatureReceive({ address }: { address: PublicKey }) {
-  const { spacing } = useAppTheme()
+  const [copied, setCopied] = useState(false)
   return (
-    <AppView style={{ gap: spacing.md }}>
-      <AppText variant="titleMedium">Send assets to this address:</AppText>
-      <AppView style={{ alignItems: 'center', gap: spacing.md }}>
-        <AppText style={{ textAlign: 'center' }}>{address.toString()}</AppText>
-        <Button mode="contained-tonal" onPressIn={() => Clipboard.setString(address.toString())}>
-          Copy Address
-        </Button>
-        <AppQrCode value={address.toString()} />
-      </AppView>
-    </AppView>
+    <View style={{ gap: 14 }}>
+      <Card style={{ alignItems: 'center', gap: 18, paddingVertical: 28 }}>
+        <Text style={styles.title}>Your wallet address</Text>
+        <QRCode value={address.toBase58()} size={220} fgColor={colors.text} />
+        <Text selectable style={styles.address}>
+          {address.toBase58()}
+        </Text>
+      </Card>
+      <Button
+        label={copied ? 'Copied' : 'Copy address'}
+        icon={copied ? 'check' : 'content-copy'}
+        onPress={() => {
+          Clipboard.setString(address.toBase58())
+          setCopied(true)
+        }}
+      />
+      <Text style={styles.note}>Only send Solana devnet assets to this address.</Text>
+    </View>
   )
 }
+
+const styles = StyleSheet.create({
+  title: { fontWeight: '800', fontSize: 16, color: colors.text },
+  address: { textAlign: 'center', color: colors.muted, lineHeight: 20 },
+  note: { textAlign: 'center', color: colors.muted, fontSize: 12 },
+})

@@ -1,42 +1,59 @@
-import { AppView } from '@/components/app-view'
-import { AppText } from '@/components/app-text'
 import { PublicKey } from '@solana/web3.js'
+import { useState } from 'react'
 import { View } from 'react-native'
-import { Button, TextInput } from 'react-native-paper'
-import React, { useState } from 'react'
+import { Text, TextInput } from 'react-native-paper'
 import { useTransferSol } from '@/components/account/use-transfer-sol'
-import { useAppTheme } from '@/components/app-theme'
+import { Button, Card, colors } from '@/components/ui/kit'
+
+function parseAddress(text: string) {
+  try {
+    return new PublicKey(text.trim())
+  } catch {
+    return null
+  }
+}
 
 export function AccountFeatureSend({ address }: { address: PublicKey }) {
-  const { spacing } = useAppTheme()
   const transferSol = useTransferSol({ address })
-  const [destinationAddress, setDestinationAddress] = useState('')
-  const [amount, setAmount] = useState('1')
+  const [destination, setDestination] = useState('')
+  const [amount, setAmount] = useState('')
+  const to = parseAddress(destination)
+  const sol = Number(amount.replace(',', '.'))
 
   return (
-    <AppView>
-      <AppText variant="titleMedium">Send SOL from the connected wallet.</AppText>
-      <View style={{ gap: spacing.md }}>
-        <TextInput label="Amount (SOL)" value={amount} onChangeText={setAmount} keyboardType="numeric" />
-        <TextInput label="Destination Address" value={destinationAddress} onChangeText={setDestinationAddress} />
-        <Button
-          disabled={transferSol.isPending || amount === '' || destinationAddress === ''}
-          onPress={() => {
-            transferSol
-              .mutateAsync({ amount: parseFloat(amount), destination: new PublicKey(destinationAddress) })
-              .then(() => {
-                console.log(`Sent ${amount} SOL to ${destinationAddress}`)
-              })
-              .catch((err) => console.log(`Error sending SOL: ${err}`, err))
-          }}
-          mode="contained"
-        >
-          Send SOL
-        </Button>
-      </View>
-      {transferSol.isError ? (
-        <AppText style={{ color: 'red', fontSize: 12 }}>{`${transferSol.error.message}`}</AppText>
+    <View style={{ gap: 14 }}>
+      <Card>
+        <TextInput
+          label="Amount (SOL)"
+          mode="outlined"
+          value={amount}
+          onChangeText={setAmount}
+          keyboardType="decimal-pad"
+          outlineStyle={{ borderRadius: 14 }}
+        />
+        <TextInput
+          label="Destination address"
+          mode="outlined"
+          value={destination}
+          onChangeText={setDestination}
+          autoCapitalize="none"
+          autoCorrect={false}
+          outlineStyle={{ borderRadius: 14 }}
+        />
+        {destination && !to ? <Text style={{ color: colors.danger }}>That is not a Solana address.</Text> : null}
+      </Card>
+      <Button
+        label="Send SOL"
+        icon="arrow-top-right"
+        loading={transferSol.isPending}
+        disabled={!to || !(sol > 0)}
+        onPress={() => transferSol.mutate({ amount: sol, destination: to! })}
+      />
+      {transferSol.isSuccess ? (
+        <Text style={{ color: colors.success, textAlign: 'center' }}>Sent.</Text>
+      ) : transferSol.isError ? (
+        <Text style={{ color: colors.danger, textAlign: 'center' }}>{transferSol.error.message}</Text>
       ) : null}
-    </AppView>
+    </View>
   )
 }

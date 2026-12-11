@@ -1,55 +1,50 @@
-# bayarqr
+# BayarQR
 
-This is an [Expo](https://expo.dev) project created with [
-`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A point of sale for Seeker. The seller types a price in Rupiah, the buyer scans a QR code and pays in SOL or USDC.
 
-## Get started
+I built this for the Long Tail hackathon (Seeker Mobile Apps track). In Indonesia almost everyone already pays by scanning a QR code with QRIS, so I wanted the same habit to work with a Solana wallet, with prices people actually understand.
 
-1. Install dependencies
+## How it works
 
-   ```bash
-   npm install
-   ```
+1. The seller connects a wallet and types the price in Rupiah.
+2. The app converts it with the live CoinGecko rate and shows a Solana Pay QR code that is valid for 5 minutes.
+3. The buyer scans it. The app checks the crypto amount against the current market price and warns if the code asks for more than the Rupiah price says.
+4. The buyer signs with their wallet through Mobile Wallet Adapter.
+5. The seller's screen turns to PAID once the transaction is confirmed on chain and the full amount has arrived.
 
-2. Start the app
+## CoinGecko data
 
-   ```bash
-   npx expo start
-   ```
+- `/simple/price` with `vs_currencies=idr` for SOL and USDC
+- Used to quote the sale and again on the buyer's side to check the quote
 
-In the output, you'll find options to open the app in a
+The API key stays on a small proxy (`server/server.mjs`). It is never bundled in the APK.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Solana
 
-You can start developing by editing the files inside the **app** directory. This project
-uses [file-based routing](https://docs.expo.dev/router/introduction).
+- Mobile Wallet Adapter for connect and signing
+- Solana Pay transfer request URLs, with a unique reference key per sale
+- SOL and SPL token (USDC) transfers on devnet
 
-## Get a fresh project
+## Run it
 
-When you're ready, run:
+You need Node 24, JDK 17, the Android SDK and a wallet app that supports Mobile Wallet Adapter, set to devnet.
 
 ```bash
-npm run reset-project
+npm install
+COINGECKO_API_KEY=your_key npm run server
+EXPO_PUBLIC_PRICE_API=http://10.0.2.2:8787 npm run android
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you
-can start developing.
+`10.0.2.2` is how the Android emulator reaches your computer. On a real phone use the address of your own proxy.
 
-## Learn more
+## Tests
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm test
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with
-  our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll
-  create a project that runs on Android, iOS, and the web.
+They cover the amount conversion, the payment URL parser, the transaction layout and the check that decides whether a sale was really paid.
 
-## Join the community
+## What is new
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Everything under `lib/`, `server/`, `test/` and `components/pay/` was written during the hackathon. The project started from the official `expo-web3js-paper` template from Solana Mobile.

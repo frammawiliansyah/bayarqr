@@ -1,33 +1,20 @@
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons'
 import { Tabs } from 'expo-router'
-import React from 'react'
-import { UiIconSymbol } from '@/components/ui/ui-icon-symbol'
+import React, { ComponentProps } from 'react'
+
+const icon = (name: ComponentProps<typeof MaterialCommunityIcons>['name']) =>
+  function TabIcon({ color }: { color: unknown }) {
+    return <MaterialCommunityIcons size={26} name={name} color={color as string} />
+  }
 
 export default function TabLayout() {
   return (
-    <Tabs screenOptions={{ headerShown: false }}>
-      {/* The index redirects to the account screen */}
-      <Tabs.Screen name="index" options={{ tabBarItemStyle: { display: 'none' } }} />
-      <Tabs.Screen
-        name="account"
-        options={{
-          title: 'Account',
-          tabBarIcon: ({ color }) => <UiIconSymbol size={28} name="wallet.pass.fill" color={color as string} />,
-        }}
-      />
-      <Tabs.Screen
-        name="settings"
-        options={{
-          title: 'Settings',
-          tabBarIcon: ({ color }) => <UiIconSymbol size={28} name="gearshape.fill" color={color as string} />,
-        }}
-      />
-      <Tabs.Screen
-        name="demo"
-        options={{
-          title: 'Demo',
-          tabBarIcon: ({ color }) => <UiIconSymbol size={28} name="ladybug.fill" color={color as string} />,
-        }}
-      />
+    <Tabs>
+      <Tabs.Screen name="index" options={{ href: null }} />
+      <Tabs.Screen name="charge" options={{ title: 'Cashier', tabBarIcon: icon('qrcode') }} />
+      <Tabs.Screen name="pay" options={{ title: 'Pay', tabBarIcon: icon('qrcode-scan') }} />
+      <Tabs.Screen name="history" options={{ title: 'History', tabBarIcon: icon('history') }} />
+      <Tabs.Screen name="account" options={{ title: 'Wallet', headerShown: false, tabBarIcon: icon('wallet') }} />
     </Tabs>
   )
 }

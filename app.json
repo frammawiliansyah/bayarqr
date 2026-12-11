@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "bayarqr",
+    "name": "BayarQR",
     "slug": "bayarqr",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -15,8 +15,10 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW"],
-      "package": "com.anonymous.bayarqr"
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "package": "id.framma.bayarqr"
     },
     "web": {
       "bundler": "metro",
@@ -48,7 +50,14 @@
         }
       ],
       "expo-status-bar",
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "BayarQR uses the camera to scan payment codes.",
+          "recordAudioAndroid": false
+        }
+      ]
     ],
     "experiments": {
       "reactCompiler": true,

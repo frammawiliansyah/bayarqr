@@ -17,15 +17,15 @@
     "test": "node --test test/*.test.ts",
     "server": "node server/server.mjs"
   },
-  "displayName": "Expo Web3.js Paper example",
-  "description": "A template for building a Solana mobile app with Expo and React Native Paper.",
-  "usecase": "Mobile",
+  "displayName": "BayarQR",
+  "description": "Price in Rupiah, get paid on Solana. A QR point of sale for Seeker.",
   "keywords": [
-    "expo",
+    "solana",
+    "seeker",
     "mobile-wallet-adapter",
-    "react-native",
-    "react-native-paper",
-    "solana-web3js"
+    "solana-pay",
+    "coingecko",
+    "rupiah"
   ],
   "expo": {
     "doctor": {

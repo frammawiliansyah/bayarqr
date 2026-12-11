@@ -31,11 +31,15 @@ You need Node 24, JDK 17, the Android SDK and a wallet app that supports Mobile 
 
 ```bash
 npm install
-COINGECKO_API_KEY=your_key npm run server
-EXPO_PUBLIC_PRICE_API=http://10.0.2.2:8787 npm run android
+npm run android
 ```
 
-`10.0.2.2` is how the Android emulator reaches your computer. On a real phone use the address of your own proxy.
+The app uses my price proxy at `https://bayarqr-api.framma.id` by default. To run your own:
+
+```bash
+COINGECKO_API_KEY=your_key npm run server
+EXPO_PUBLIC_PRICE_API=https://your-proxy.example npm run android
+```
 
 ## Tests
 

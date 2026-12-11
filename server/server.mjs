@@ -45,4 +45,4 @@ createServer(async (req, res) => {
     console.error(error.message)
     send(502, { error: 'price unavailable' })
   }
-}).listen(PORT, () => console.log(`price proxy on :${PORT}`))
+}).listen(PORT, '127.0.0.1', () => console.log(`price proxy on 127.0.0.1:${PORT}`))

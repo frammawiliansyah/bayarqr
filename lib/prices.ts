@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import type { TokenSymbol } from './payment'
 
-const API = process.env.EXPO_PUBLIC_PRICE_API ?? 'http://10.0.2.2:8787'
+const API = process.env.EXPO_PUBLIC_PRICE_API ?? 'https://bayarqr-api.framma.id'
 
 export interface Prices {
   idr: Record<TokenSymbol, number>

@@ -49,8 +49,9 @@ export default function SignIn() {
         {/* Dummy view to push the next view to the center. */}
         <View />
         <View style={{ alignItems: 'center', gap: 16 }}>
+          <Image source={require('../assets/images/icon.png')} style={{ width: 128, height: 128, borderRadius: 28 }} />
           <AppText variant="headlineMedium">{AppConfig.name}</AppText>
-          <Image source={require('../assets/images/icon.png')} style={{ width: 128, height: 128 }} />
+          <AppText style={{ opacity: 0.7 }}>Price in Rupiah, get paid on Solana</AppText>
         </View>
         <View style={{ marginBottom: 16 }}>
           <Button

@@ -4,7 +4,7 @@ import { ClusterNetwork } from '@/components/cluster/cluster-network'
 
 export class AppConfig {
   static name = 'BayarQR'
-  static uri = 'https://example.com'
+  static uri = 'https://github.com/frammawiliansyah/bayarqr'
   static clusters: Cluster[] = [
     {
       id: 'solana:devnet',

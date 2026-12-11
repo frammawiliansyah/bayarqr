@@ -14,6 +14,17 @@ import { Attribution } from './attribution'
 // more than this between the Rupiah label and the market value gets a warning
 const MAX_GAP = 0.03
 
+// wallet errors arrive as Java class names, which mean nothing to a buyer
+function explain(error: Error) {
+  if (/cancel|declined/i.test(error.message)) {
+    return 'The wallet did not approve the payment. Open your wallet and try again.'
+  }
+  if (/insufficient|debit an account|0x1\b/i.test(error.message)) {
+    return 'Not enough balance in this wallet.'
+  }
+  return error.message
+}
+
 export function PayScreen() {
   const { account, connection, signAndSendTransactions } = useMobileWallet()
   const [permission, requestPermission] = useCameraPermissions()
@@ -106,7 +117,7 @@ export function PayScreen() {
             {suspicious ? 'Pay anyway' : 'Pay with wallet'}
           </Button>
         )}
-        {pay.isError ? <Text style={{ color: '#b3261e' }}>{pay.error.message}</Text> : null}
+        {pay.isError ? <Text style={{ color: '#b3261e', textAlign: 'center' }}>{explain(pay.error)}</Text> : null}
         <Button disabled={pay.isPending} onPress={reset}>
           {pay.data ? 'Done' : 'Cancel'}
         </Button>

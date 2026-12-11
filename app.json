@@ -13,7 +13,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#6850a4"
       },
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW"

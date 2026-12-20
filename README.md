@@ -59,6 +59,14 @@ COINGECKO_API_KEY=your_key npm run server
 EXPO_PUBLIC_PRICE_API=https://your-proxy.example npm run android
 ```
 
+## Deploy
+
+The live server runs on AWS Lambda behind CloudFront. The API key is read from SSM Parameter Store (`/coingecko/api-key`). With AWS CLI access, update the code with:
+
+```
+./server/deploy.sh
+```
+
 ## Tests
 
 ```bash

@@ -33,7 +33,7 @@ async function getPrices() {
   return cache
 }
 
-createServer(async (req, res) => {
+export const server = createServer(async (req, res) => {
   const send = (status, body) => {
     res.writeHead(status, { 'content-type': 'application/json', 'access-control-allow-origin': '*' })
     res.end(JSON.stringify(body))
@@ -45,4 +45,5 @@ createServer(async (req, res) => {
     console.error(error.message)
     send(502, { error: 'price unavailable' })
   }
-}).listen(PORT, '127.0.0.1', () => console.log(`price proxy on 127.0.0.1:${PORT}`))
+})
+if (!process.env.AWS_LAMBDA_FUNCTION_NAME) server.listen(PORT, '127.0.0.1', () => console.log(`price proxy on 127.0.0.1:${PORT}`))
